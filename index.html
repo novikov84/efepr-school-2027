@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>11th EFEPR Summer School 2027 | Barcelona</title>
@@ -47,6 +48,7 @@
 
       <nav class="nav-menu" id="nav-menu">
         <a href="#about" class="nav-link">About</a>
+        <a href="#registration" class="nav-link">Registration preview</a>
         <a href="#scientific" class="nav-link">Scientific Programme</a>
         <a href="#schedule" class="nav-link">Schedule</a>
         <a href="#dates" class="nav-link">Dates</a>
@@ -1035,7 +1037,25 @@
   </button>
 
   <!-- JavaScript Script -->
+  <section class="section" id="registration">
+    <div class="container">
+      <h2 class="section-title">Registration preview</h2>
+      <p class="section-subtitle">Development preview — registration is not open. Use fictional details only. Test submissions do not reserve a place.</p>
+      <form id="registration-form" style="max-width:640px;display:grid;gap:1rem;margin:2rem auto;">
+        <label>Full name<input name="name" required minlength="2" maxlength="150" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>Institution<input name="institution" required minlength="2" maxlength="250" autocomplete="organization"></label>
+        <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label><input name="consent" type="checkbox" required> I understand that these test details will be stored for development testing.</label>
+        <button type="submit" class="btn btn-primary">Submit test registration</button>
+        <p id="registration-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <style>#registration-form input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;padding:.75rem;margin-top:.4rem;border:1px solid #718096;border-radius:6px;color:#172033;background:#fff}#registration-form button:disabled{opacity:.6}</style>
+
   <script src="js/main.js"></script>
+  <script src="js/registration.js"></script>
 </body>
 
 </html>
