@@ -267,14 +267,16 @@
     return el.closest('.f') || el.closest('.check');
   }
   function markErrors(errors) {
-    var first = null;
+    var first = null, orphan = [];
     Object.keys(errors).forEach(function (k) {
-      var box = fieldBox(k); if (!box) return;
+      var box = fieldBox(k); if (!box) { orphan.push(errors[k]); return; }
       box.classList.add('invalid');
       var m = document.createElement('div'); m.className = 'err-msg'; m.textContent = errors[k]; box.appendChild(m);
       first = first || box;
     });
+    if (orphan.length) { $('form-error').textContent = orphan.join(' ') + ' Please reload the page (it may be out of date) and try again.'; show('form-error', true); }
     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return orphan.length;
   }
   function localCheck() {
     var e = {}, req = ['first_name', 'last_name', 'email', 'id_document', 'affiliation', 'country', 'career_stage',
@@ -307,7 +309,7 @@
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
         if (res.j.ok) return done(res.j, data);
-        if (res.j.errors) markErrors(res.j.errors);
+        if (res.j.errors && markErrors(res.j.errors)) return;
         $('form-error').textContent = res.j.message || 'Something went wrong.'; show('form-error', true);
         if (!res.j.errors) $('form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (res.j.code === 'accommodation_full' || res.j.code === 'accommodation_available') loadStatus();
