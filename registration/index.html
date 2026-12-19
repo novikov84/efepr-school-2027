@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Registration · 11th EFEPR Summer School 2027</title>
+<link rel="icon" type="image/png" href="../img/logo_transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary:#070d18; --bg-secondary:#0e172a; --bg-tertiary:#162238; --bg-card:rgba(22,34,56,.72);
+    --accent-cyan:#00d2ff; --accent-blue:#3a86ff; --accent-amber:#f59e0b; --accent-coral:#ff6b6b; --accent-emerald:#10b981;
+    --grad-primary:linear-gradient(135deg,#00d2ff 0%,#3a86ff 100%);
+    --text-primary:#f8fafc; --text-secondary:#cbd5e1; --text-muted:#94a3b8; --text-dim:#64748b;
+    --border-subtle:rgba(255,255,255,.08); --border-medium:rgba(255,255,255,.15); --border-highlight:rgba(0,210,255,.4);
+    --radius-sm:8px; --radius-md:14px; --radius-lg:20px;
+    --font-main:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-heading:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg-primary); color:var(--text-primary); font:16px/1.6 var(--font-main);
+         background-image:radial-gradient(circle at 50% 0%,rgba(0,210,255,.13) 0%,rgba(58,134,255,.05) 40%,transparent 70%); background-repeat:no-repeat; }
+  a { color:var(--accent-cyan); }
+  .top { max-width:880px; margin:0 auto; padding:22px 20px 0; display:flex; align-items:center; gap:12px; }
+  .top img { height:42px; } .top a { color:var(--text-secondary); text-decoration:none; font-family:var(--font-heading); font-weight:600; }
+  .wrap { max-width:880px; margin:0 auto; padding:10px 20px 80px; }
+  h1 { font-family:var(--font-heading); font-size:clamp(28px,5vw,40px); line-height:1.15; margin:26px 0 6px; }
+  h1 span { background:var(--grad-primary); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--text-secondary); margin:0 0 26px; }
+  .fees { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; }
+  .fee { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:16px 18px; }
+  .fee b { font-family:var(--font-heading); font-size:28px; display:block; }
+  .fee span { color:var(--text-muted); font-size:14px; }
+  fieldset { border:1px solid var(--border-subtle); background:var(--bg-card); border-radius:var(--radius-lg);
+             padding:22px 24px 10px; margin:0 0 20px; }
+  legend { font-family:var(--font-heading); font-weight:600; font-size:19px; padding:0 8px; color:var(--text-primary); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  .row.three { grid-template-columns:2fr 1fr 1fr; }
+  .f { margin-bottom:16px; }
+  label.l { display:block; font-size:14px; font-weight:600; color:var(--text-secondary); margin-bottom:5px; }
+  .req::after { content:" *"; color:var(--accent-cyan); }
+  .hint { font-size:13px; color:var(--text-muted); margin-top:4px; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width:100%; font:inherit; font-size:15px; color:var(--text-primary); background:var(--bg-secondary);
+    border:1px solid var(--border-medium); border-radius:var(--radius-sm); padding:10px 12px; outline:none; }
+  select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
+           background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%; background-size:5px 5px; background-repeat:no-repeat; }
+  input:focus, select:focus, textarea:focus { border-color:var(--accent-cyan); box-shadow:0 0 0 3px rgba(0,210,255,.15); }
+  textarea { min-height:80px; resize:vertical; }
+  .choice { display:flex; gap:12px; align-items:flex-start; background:var(--bg-secondary); border:1px solid var(--border-medium);
+            border-radius:var(--radius-md); padding:14px 16px; margin-bottom:10px; cursor:pointer; }
+  .choice:hover { border-color:var(--border-highlight); }
+  .choice input { margin-top:5px; accent-color:var(--accent-cyan); width:17px; height:17px; flex:none; }
+  .choice b { font-family:var(--font-heading); font-size:17px; } .choice .p { float:right; font-family:var(--font-heading); font-weight:700; }
+  .choice > span { flex:1; }
+  .choice small { display:block; color:var(--text-muted); font-size:13.5px; }
+  .choice.disabled { opacity:.45; cursor:not-allowed; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-bottom:14px; font-size:15px; color:var(--text-secondary); cursor:pointer; }
+  .check { flex-wrap:wrap; } .check > span { flex:1; } .check .err-msg { flex-basis:100%; padding-left:27px; margin-top:-6px; }
+  .check input { margin-top:5px; accent-color:var(--accent-cyan); width:17px; height:17px; flex:none; }
+  .radios { display:flex; gap:20px; padding:6px 0; } .radios label { display:flex; gap:7px; align-items:center; cursor:pointer; color:var(--text-secondary); }
+  .radios input { accent-color:var(--accent-cyan); width:17px; height:17px; }
+  .notice { border-radius:var(--radius-md); padding:12px 16px; margin-bottom:16px; font-size:15px; }
+  .notice.warn { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); color:#fcd34d; }
+  .notice.err { background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.4); color:#fecaca; }
+  .notice.info { background:rgba(0,210,255,.07); border:1px solid rgba(0,210,255,.25); color:var(--text-secondary); }
+  .invalid input, .invalid select, .invalid textarea { border-color:var(--accent-coral); }
+  .err-msg { color:#fca5a5; font-size:13px; margin-top:4px; }
+  .hidden { display:none !important; }
+  .hp { position:absolute; left:-5000px; width:1px; height:1px; overflow:hidden; }
+  button.submit { font:inherit; font-family:var(--font-heading); font-weight:600; font-size:18px; color:#04121f; background:var(--grad-primary);
+                  border:0; border-radius:999px; padding:14px 34px; cursor:pointer; box-shadow:0 0 30px rgba(0,210,255,.25); }
+  button.submit:disabled { opacity:.6; cursor:wait; }
+  .result { background:var(--bg-card); border:1px solid var(--border-highlight); border-radius:var(--radius-lg); padding:26px 28px; }
+  .result h2 { font-family:var(--font-heading); margin:0 0 8px; font-size:26px; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:16px 0; }
+  .steps li { counter-increment:s; position:relative; padding-left:42px; margin-bottom:14px; color:var(--text-secondary); }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%;
+                      background:var(--grad-primary); color:#04121f; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .copy { display:flex; gap:8px; align-items:center; margin-top:6px; }
+  .copy code { background:var(--bg-secondary); border:1px solid var(--border-medium); border-radius:6px; padding:5px 10px; color:var(--text-primary); font-size:15px; }
+  .copy button { font:inherit; font-size:13px; background:none; border:1px solid var(--border-medium); color:var(--text-secondary); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  .pay { display:inline-block; margin-top:8px; font-family:var(--font-heading); font-weight:600; color:#04121f; background:var(--grad-primary);
+         padding:10px 22px; border-radius:999px; text-decoration:none; }
+  @media (max-width:640px) { .row, .row.three, .fees { grid-template-columns:1fr; } fieldset { padding:18px 16px 6px; } }
+</style>
+</head>
+<body>
+<div class="top"><a href="../"><img src="../img/logo_transparent.png" alt=""></a><a href="../">11th EFEPR Summer School · Barcelona 2027</a></div>
+<div class="wrap">
+  <h1>Registration <span>EFEPR 2027</span></h1>
+  <p class="lead">30 August – 4 September 2027 · Faculty of Chemistry, Universitat de Barcelona</p>
+
+  <div id="svc-warning" class="notice err hidden">The registration service is temporarily unavailable. Please try again later.</div>
+  <div id="closed" class="notice warn hidden">Registration is currently closed.</div>
+
+  <div id="form-area">
+  <div class="fees">
+    <div class="fee"><b>700 €</b><span>with accommodation in a shared double room</span></div>
+    <div class="fee"><b>350 €</b><span>without accommodation</span></div>
+  </div>
+
+  <form id="reg" novalidate>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend>Participant</legend>
+      <div class="row">
+        <div class="f"><label class="l req" for="first_name">First name(s)</label><input type="text" id="first_name" name="first_name" required autocomplete="given-name" maxlength="100"></div>
+        <div class="f"><label class="l req" for="last_name">Last name(s)</label><input type="text" id="last_name" name="last_name" required autocomplete="family-name" maxlength="100"></div>
+      </div>
+      <div class="hint" style="margin:-10px 0 14px">As in your passport or ID — needed for the accommodation.</div>
+      <div class="row">
+        <div class="f"><label class="l req" for="email">E-mail</label><input type="email" id="email" name="email" required autocomplete="email" maxlength="200"></div>
+        <div class="f"><label class="l" for="phone">Mobile phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" placeholder="+34 …"></div>
+      </div>
+      <div class="f"><label class="l req" for="id_document">Passport or national ID (DNI/NIE) number</label><input type="text" id="id_document" name="id_document" required maxlength="40"></div>
+      <div class="row">
+        <div class="f"><label class="l req" for="affiliation">Affiliation</label><input type="text" id="affiliation" name="affiliation" required maxlength="250" placeholder="University / institute, department"></div>
+        <div class="f"><label class="l req" for="country">Country</label><input type="text" id="country" name="country" required maxlength="80" list="countries" autocomplete="country-name"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label class="l req" for="career_stage">Career stage</label>
+          <select id="career_stage" name="career_stage" required>
+            <option value="">Choose…</option><option value="master">Master's student</option><option value="phd">PhD student</option>
+            <option value="postdoc">Postdoc</option><option value="faculty">Faculty / staff scientist</option>
+            <option value="industry">Industry</option><option value="other">Other</option>
+          </select></div>
+        <div class="f" id="supervisor-f"><label class="l" for="supervisor">Supervisor</label><input type="text" id="supervisor" name="supervisor" maxlength="150"></div>
+      </div>
+      <div class="f"><label class="l" for="membership">Member of EFEPR or a national EPR / magnetic resonance society?</label><input type="text" id="membership" name="membership" maxlength="200" placeholder="e.g. EFEPR, ESEPR, GERM… (leave empty if none)"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Accommodation</legend>
+      <div id="acc-full-note" class="notice warn hidden">All places with accommodation are currently taken. You can register without accommodation, or join the waiting list for a place with accommodation (no payment until a place is offered to you).</div>
+      <div class="f" id="accommodation-f">
+        <label class="choice" id="ch-with"><input type="radio" name="accommodation" value="with"><span><span class="p">700 €</span><b>With accommodation</b><small>Shared double room in a student residence (there are no single rooms).</small></span></label>
+        <label class="choice hidden" id="ch-waitlist"><input type="radio" name="accommodation" value="waitlist"><span><span class="p">—</span><b>Waiting list for accommodation</b><small>We will e-mail you if a place becomes free.</small></span></label>
+        <label class="choice" id="ch-without"><input type="radio" name="accommodation" value="without"><span><span class="p">350 €</span><b>Without accommodation</b><small>You arrange your own accommodation.</small></span></label>
+      </div>
+      <div id="room" class="hidden">
+        <div class="f" id="gender-f"><label class="l req">Gender</label>
+          <div class="radios"><label><input type="radio" name="gender" value="female"> Female</label><label><input type="radio" name="gender" value="male"> Male</label></div>
+          <div class="hint">Used only to allocate rooms: unless you name a roommate below, you will share with a participant of the same gender.</div></div>
+        <div class="f"><label class="l" for="roommate">I would like to share my room with</label><input type="text" id="roommate" name="roommate" maxlength="150" placeholder="Name of another participant (optional)">
+          <div class="hint">Your roommate should name you as well.</div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Food</legend>
+      <div class="f"><label class="l" for="diet">Allergies, intolerances, vegetarian / vegan…</label><textarea id="diet" name="diet" maxlength="600" placeholder="Leave empty if none"></textarea></div>
+      <label class="check hidden" id="consent_health-f"><input type="checkbox" name="consent_health"> <span>I agree that this information, which may concern my health, is used to arrange my meals and accommodation and shared with the caterer and travel agency for that purpose only.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Poster</legend>
+      <label class="check"><input type="checkbox" name="poster" id="poster"> <span>I would like to present a poster</span></label>
+      <div id="poster-more" class="hidden">
+        <div class="f" id="poster_title-f"><label class="l req" for="poster_title">Poster title (provisional)</label><input type="text" id="poster_title" name="poster_title" maxlength="300">
+          <div class="hint">You can send the abstract later.</div></div>
+        <label class="check"><input type="checkbox" name="flash"> <span>I would also like to give a short flash talk presenting my poster</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Invoice</legend>
+      <p class="hint" style="margin-top:0">Payment and invoicing are handled by our travel agency, Viajes Clemente.</p>
+      <div class="row">
+        <div class="f"><label class="l req" for="inv_type">Invoice addressed to</label>
+          <select id="inv_type" name="inv_type" required>
+            <option value="">Choose…</option><option value="university">University</option><option value="institution">Research institution</option>
+            <option value="company">Company</option><option value="person">Private person (myself)</option>
+          </select></div>
+        <div class="f"><label class="l req" for="inv_name" id="inv_name-label">Name of the university / institution / company</label><input type="text" id="inv_name" name="inv_name" required maxlength="250"></div>
+      </div>
+      <div class="f"><label class="l req" for="inv_street">Street and number</label><input type="text" id="inv_street" name="inv_street" required maxlength="250" autocomplete="street-address"></div>
+      <div class="row three">
+        <div class="f"><label class="l req" for="inv_city">City</label><input type="text" id="inv_city" name="inv_city" required maxlength="120"></div>
+        <div class="f"><label class="l req" for="inv_postcode">Postcode</label><input type="text" id="inv_postcode" name="inv_postcode" required maxlength="20"></div>
+        <div class="f"><label class="l req" for="inv_country">Country</label><input type="text" id="inv_country" name="inv_country" required maxlength="80" list="countries"></div>
+      </div>
+      <div class="f" id="inv_vat-f"><label class="l" for="inv_vat">CIF / VAT number</label><input type="text" id="inv_vat" name="inv_vat" maxlength="40">
+        <div class="hint">Required for universities, institutions and companies in the European Union.</div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Consent</legend>
+      <label class="check" id="consent_privacy-f"><input type="checkbox" name="consent_privacy" required> <span>I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree that my data are processed for organising the school and passed to Viajes Clemente for accommodation, payment and invoicing. <span style="color:var(--accent-cyan)">*</span></span></label>
+      <label class="check"><input type="checkbox" name="consent_photo"> <span>I agree that photos taken during the school in which I may appear are published on the school website and in EFEPR communications.</span></label>
+    </fieldset>
+
+    <div id="form-error" class="notice err hidden"></div>
+    <button class="submit" type="submit" id="submit">Register</button>
+    <p class="hint">After registering you will receive an e-mail with the payment instructions.</p>
+  </form>
+  </div>
+
+  <div id="result" class="result hidden"></div>
+</div>
+
+<datalist id="countries"></datalist>
+
+<script>
+(function () {
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8001' : 'https://api.efepr2027.org';
+  var COUNTRIES = 'Albania,Algeria,Andorra,Argentina,Armenia,Australia,Austria,Azerbaijan,Bangladesh,Belarus,Belgium,Bolivia,Bosnia and Herzegovina,Brazil,Bulgaria,Canada,Chile,China,Colombia,Costa Rica,Croatia,Cuba,Cyprus,Czech Republic,Denmark,Ecuador,Egypt,Estonia,Ethiopia,Finland,France,Georgia,Germany,Ghana,Greece,Hong Kong,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Japan,Jordan,Kazakhstan,Kenya,Korea (South),Kosovo,Kuwait,Latvia,Lebanon,Liechtenstein,Lithuania,Luxembourg,Malaysia,Malta,Mexico,Moldova,Monaco,Mongolia,Montenegro,Morocco,Nepal,Netherlands,New Zealand,Nigeria,North Macedonia,Norway,Pakistan,Palestine,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Saudi Arabia,Serbia,Singapore,Slovakia,Slovenia,South Africa,Spain,Sri Lanka,Sweden,Switzerland,Taiwan,Thailand,Tunisia,Turkey,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Venezuela,Vietnam'.split(',');
+  var dl = document.getElementById('countries');
+  COUNTRIES.forEach(function (c) { var o = document.createElement('option'); o.value = c; dl.appendChild(o); });
+
+  var form = document.getElementById('reg'), $ = function (id) { return document.getElementById(id); };
+  var accFull = false;
+
+  function val(name) { var el = form.elements[name]; if (!el) return ''; if (el instanceof RadioNodeList) return el.value; return el.type === 'checkbox' ? el.checked : el.value; }
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+
+  function applyStatus(st) {
+    if (!st.open) { show('closed', true); show('form-area', false); return; }
+    accFull = !st.accommodation_available;
+    show('acc-full-note', accFull); show('ch-waitlist', accFull);
+    var w = form.querySelector('input[value=with]');
+    w.disabled = accFull; $('ch-with').classList.toggle('disabled', accFull);
+    if (accFull && w.checked) w.checked = false;
+    if (!accFull) { var wl = form.querySelector('input[value=waitlist]'); if (wl.checked) wl.checked = false; }
+    sync();
+  }
+  function loadStatus() {
+    return fetch(API + '/api/status').then(function (r) { return r.json(); }).then(function (st) { show('svc-warning', false); applyStatus(st); })
+      .catch(function () { show('svc-warning', true); });
+  }
+
+  function sync() {
+    var a = val('accommodation');
+    show('room', a === 'with' || a === 'waitlist');
+    show('poster-more', val('poster'));
+    show('consent_health-f', val('diet').trim() !== '');
+    var st = val('career_stage'); show('supervisor-f', st === 'phd' || st === 'master' || st === '');
+    $('inv_name-label').textContent = val('inv_type') === 'person' ? 'Your full name' : 'Name of the university / institution / company';
+  }
+  function clearOne(e) {
+    var box = e.target.closest && (e.target.closest('.f') || e.target.closest('.check'));
+    if (box && box.classList.contains('invalid')) { box.classList.remove('invalid'); box.querySelectorAll('.err-msg').forEach(function (m) { m.remove(); }); }
+  }
+  form.addEventListener('input', function (e) { clearOne(e); sync(); });
+  form.addEventListener('change', function (e) { clearOne(e); sync(); });
+
+  function clearErrors() {
+    form.querySelectorAll('.invalid').forEach(function (e) { e.classList.remove('invalid'); });
+    form.querySelectorAll('.err-msg').forEach(function (e) { e.remove(); });
+    show('form-error', false);
+  }
+  function fieldBox(name) {
+    var box = $(name + '-f'); if (box) return box;
+    var el = form.elements[name]; if (!el) return null;
+    if (el instanceof RadioNodeList) el = el[0];
+    return el.closest('.f') || el.closest('.check');
+  }
+  function markErrors(errors) {
+    var first = null;
+    Object.keys(errors).forEach(function (k) {
+      var box = fieldBox(k); if (!box) return;
+      box.classList.add('invalid');
+      var m = document.createElement('div'); m.className = 'err-msg'; m.textContent = errors[k]; box.appendChild(m);
+      first = first || box;
+    });
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function localCheck() {
+    var e = {}, req = ['first_name', 'last_name', 'email', 'id_document', 'affiliation', 'country', 'career_stage',
+      'inv_type', 'inv_name', 'inv_street', 'inv_city', 'inv_postcode', 'inv_country'];
+    req.forEach(function (k) { if (!String(val(k)).trim()) e[k] = 'This field is required.'; });
+    if (val('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val('email').trim())) e.email = 'Please enter a valid e-mail address.';
+    var a = val('accommodation');
+    if (!a) e.accommodation = 'Please choose an option.';
+    if ((a === 'with' || a === 'waitlist') && !val('gender')) e.gender = 'Needed to allocate a shared double room.';
+    if (val('poster') && val('poster_title').trim().length < 3) e.poster_title = 'Please give a (provisional) poster title.';
+    if (val('diet').trim() && !val('consent_health')) e.consent_health = 'Please tick this box, or leave the field above empty.';
+    if (!val('consent_privacy')) e.consent_privacy = 'Required to register.';
+    return e;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); clearErrors();
+    var errs = localCheck();
+    if (Object.keys(errs).length) { markErrors(errs); return; }
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+      else if (el.type === 'checkbox') data[el.name] = el.checked;
+      else data[el.name] = el.value.trim();
+    });
+    var btn = $('submit'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(API + '/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (res.j.ok) return done(res.j, data);
+        if (res.j.errors) markErrors(res.j.errors);
+        $('form-error').textContent = res.j.message || 'Something went wrong.'; show('form-error', true);
+        if (!res.j.errors) $('form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (res.j.code === 'accommodation_full' || res.j.code === 'accommodation_available') loadStatus();
+      })
+      .catch(function () { $('form-error').textContent = 'Could not reach the registration service. Please check your connection and try again.'; show('form-error', true); })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Register'; });
+  });
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function copyRow(text) {
+    return '<div class="copy"><code>' + esc(text) + '</code><button type="button" data-copy="' + esc(text) + '">Copy</button></div>';
+  }
+  function done(j, data) {
+    show('form-area', false);
+    var html;
+    if (j.status === 'waitlist') {
+      html = '<h2>You are on the waiting list</h2><p>Thank you, ' + esc(data.first_name) + '. Your registration number is <b>' + esc(j.ref) +
+        '</b>.</p><p>All places with accommodation are currently taken, so you are on the waiting list. <b>Please do not pay anything now.</b> ' +
+        'If a place becomes free, we will e-mail you the payment instructions.</p><p class="hint">A confirmation has been sent to ' + esc(data.email) + '.</p>';
+    } else {
+      html = '<h2>Thank you for registering!</h2><p>Your registration number is <b>' + esc(j.ref) + '</b>. ' +
+        'Your registration is complete once the payment of <b>' + j.fee + ' €</b> has been received — please pay by <b>' + esc(j.payment_due) + '</b>.</p>' +
+        '<ol class="steps"><li>Open the payment page of our travel agency, Viajes Clemente:<br><a class="pay" href="' + esc(j.payment_url) + '" target="_blank" rel="noopener">Pay ' + j.fee + ' € →</a></li>' +
+        '<li>On the first screen, please enter<br>in <b>Referencia</b>:' + copyRow(j.payment_reference) + 'in <b>Observaciones</b>:' + copyRow(j.payment_observations) + '</li>' +
+        '<li>On the second screen choose card payment (TPV) or bank transfer (“transferencia”) — for a transfer the bank details are shown there.</li></ol>' +
+        '<p class="hint">These instructions have also been sent to ' + esc(data.email) + '. If you do not see the e-mail, check your spam folder.</p>';
+    }
+    $('result').innerHTML = html; show('result', true); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute('data-copy');
+    if (t !== null && t !== undefined && navigator.clipboard) { navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; }
+  });
+
+  sync(); loadStatus();
+})();
+</script>
+</body>
+</html>
