@@ -333,8 +333,9 @@
       html = '<h2>Thank you for registering!</h2><p>Your registration number is <b>' + esc(j.ref) + '</b>. ' +
         'Your registration is complete once the payment of <b>' + j.fee + ' €</b> has been received — please pay by <b>' + esc(j.payment_due) + '</b>.</p>' +
         '<ol class="steps"><li>Open the payment page of our travel agency, Viajes Clemente:<br><a class="pay" href="' + esc(j.payment_url) + '" target="_blank" rel="noopener">Pay ' + j.fee + ' € →</a></li>' +
-        '<li>On the first screen, please enter<br>in <b>Reference</b>:' + copyRow(j.payment_reference) + 'in <b>Comments</b>:' + copyRow(j.payment_observations) + '</li>' +
-        '<li>On the second screen choose card payment (TPV) or bank transfer (“transferencia”) — for a transfer the bank details are shown there.</li></ol>' +
+        '<li>The form opens with your details already filled in. Please check them, add your phone number if it is empty, and choose card payment or bank transfer.<br>' +
+        '<span class="hint">If any field is empty, enter in <b>Reference</b>:</span>' + copyRow(j.payment_reference) + '<span class="hint">in <b>Comments</b>:</span>' + copyRow(j.payment_observations) + '</li>' +
+        '<li>For a bank transfer the bank details are shown on the next screen.</li></ol>' +
         '<p class="hint">These instructions have also been sent to ' + esc(data.email) + '. If you do not see the e-mail, check your spam folder.</p>';
     }
     $('result').innerHTML = html; show('result', true); window.scrollTo({ top: 0, behavior: 'smooth' });
