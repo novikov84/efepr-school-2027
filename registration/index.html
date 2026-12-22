@@ -43,7 +43,7 @@
   label.l { display:block; font-size:14px; font-weight:600; color:var(--text-secondary); margin-bottom:5px; }
   .req::after { content:" *"; color:var(--accent-cyan); }
   .hint { font-size:13px; color:var(--text-muted); margin-top:4px; }
-  input[type=text], input[type=email], input[type=tel], select, textarea {
+  input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea {
     width:100%; font:inherit; font-size:15px; color:var(--text-primary); background:var(--bg-secondary);
     border:1px solid var(--border-medium); border-radius:var(--radius-sm); padding:10px 12px; outline:none; }
   select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
@@ -133,13 +133,21 @@
         <div class="f" id="supervisor-f"><label class="l" for="supervisor">Supervisor</label><input type="text" id="supervisor" name="supervisor" maxlength="150"></div>
       </div>
       <div class="f"><label class="l" for="membership">Member of EFEPR or a national EPR / magnetic resonance society?</label><input type="text" id="membership" name="membership" maxlength="200" placeholder="e.g. EFEPR, ESEPR, GERM… (leave empty if none)"></div>
+      <label class="check"><input type="checkbox" name="visa_letter" id="visa_letter"> <span>I need an invitation letter to apply for a visa</span></label>
+      <div id="visa-more" class="hidden">
+        <div class="hint" style="margin:-4px 0 12px">The document number given above must then be your passport number.</div>
+        <div class="row">
+          <div class="f"><label class="l req" for="nationality">Nationality</label><input type="text" id="nationality" name="nationality" maxlength="80" list="countries"></div>
+          <div class="f"><label class="l req" for="birth_date">Date of birth</label><input type="date" id="birth_date" name="birth_date" min="1930-01-01" max="2012-12-31"></div>
+        </div>
+      </div>
     </fieldset>
 
     <fieldset>
       <legend>Accommodation</legend>
       <div id="acc-full-note" class="notice warn hidden">All places with accommodation are currently taken. You can register without accommodation, or join the waiting list for a place with accommodation (no payment until a place is offered to you).</div>
       <div class="f" id="accommodation-f">
-        <label class="choice" id="ch-with"><input type="radio" name="accommodation" value="with"><span><span class="p">700 €</span><b>With accommodation</b><small>Shared double room in a student residence (there are no single rooms).</small></span></label>
+        <label class="choice" id="ch-with"><input type="radio" name="accommodation" value="with"><span><span class="p">700 €</span><b>With accommodation</b><small>Shared double room in a student residence (there are no single rooms), check-in Sunday 29 August, check-out Saturday 4 September.</small></span></label>
         <label class="choice hidden" id="ch-waitlist"><input type="radio" name="accommodation" value="waitlist"><span><span class="p">—</span><b>Waiting list for accommodation</b><small>We will e-mail you if a place becomes free.</small></span></label>
         <label class="choice" id="ch-without"><input type="radio" name="accommodation" value="without"><span><span class="p">350 €</span><b>Without accommodation</b><small>You arrange your own accommodation.</small></span></label>
       </div>
@@ -154,6 +162,13 @@
           </div></div>
         <div class="f hidden" id="roommate-f"><label class="l req" for="roommate">Name of the participant you will share with</label><input type="text" id="roommate" name="roommate" maxlength="150" placeholder="First and last name">
           <div class="hint">They should register and name you as well.</div></div>
+      </div>
+      <div id="stay" class="hidden">
+        <label class="check"><input type="checkbox" name="partial_stay" id="partial_stay"> <span>I will arrive later or leave earlier than check-in on Sunday 29 August / check-out on Saturday 4 September (the fee is the same)</span></label>
+        <div id="stay-more" class="row hidden">
+          <div class="f" id="arrival-f"><label class="l req" for="arrival">Check-in</label><select id="arrival" name="arrival"><option value="">Choose…</option><option value="2027-08-29">Sun 29 Aug</option><option value="2027-08-30">Mon 30 Aug</option><option value="2027-08-31">Tue 31 Aug</option><option value="2027-09-01">Wed 1 Sep</option><option value="2027-09-02">Thu 2 Sep</option><option value="2027-09-03">Fri 3 Sep</option></select></div>
+          <div class="f" id="departure-f"><label class="l req" for="departure">Check-out</label><select id="departure" name="departure"><option value="">Choose…</option><option value="2027-08-30">Mon 30 Aug</option><option value="2027-08-31">Tue 31 Aug</option><option value="2027-09-01">Wed 1 Sep</option><option value="2027-09-02">Thu 2 Sep</option><option value="2027-09-03">Fri 3 Sep</option><option value="2027-09-04">Sat 4 Sep</option></select></div>
+        </div>
       </div>
     </fieldset>
 
@@ -197,7 +212,8 @@
     <fieldset>
       <legend>Consent</legend>
       <label class="check" id="consent_privacy-f"><input type="checkbox" name="consent_privacy" required> <span>I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree that my data are processed for organising the school and passed to Viajes Clemente for accommodation, payment and invoicing. <span style="color:var(--accent-cyan)">*</span></span></label>
-      <label class="check"><input type="checkbox" name="consent_photo"> <span>I agree that photos taken during the school in which I may appear are published on the school website and in EFEPR communications.</span></label>
+      <label class="check"><input type="checkbox" name="consent_photo"> <span>I agree that photos and videos taken during the school in which I may appear are published on the school website, on social media and in EFEPR communications.</span></label>
+      <label class="check"><input type="checkbox" name="consent_list"> <span>My name and affiliation may be included in the list of participants (shared with the other participants and published on the school website).</span></label>
     </fieldset>
 
     <div id="form-error" class="notice err hidden"></div>
@@ -243,6 +259,8 @@
     var a = val('accommodation');
     show('room', a === 'with' || a === 'waitlist');
     show('roommate-f', val('room') === 'named');
+    show('stay', a === 'with' || a === 'waitlist'); show('stay-more', val('partial_stay'));
+    show('visa-more', val('visa_letter'));
     show('poster-more', val('poster'));
     show('consent_health-f', val('diet').trim() !== '');
     var st = val('career_stage'); show('supervisor-f', st === 'phd' || st === 'master' || st === '');
@@ -289,6 +307,15 @@
     if (!a) e.accommodation = 'Please choose an option.';
     if ((a === 'with' || a === 'waitlist') && !val('room')) e.room = 'Please choose an option — needed to allocate a shared double room.';
     if ((a === 'with' || a === 'waitlist') && val('room') === 'named' && val('roommate').trim().length < 3) e.roommate = 'Please give the name of the participant you will share with.';
+    if ((a === 'with' || a === 'waitlist') && val('partial_stay')) {
+      if (!val('arrival')) e.arrival = 'Please choose your check-in date.';
+      if (!val('departure')) e.departure = 'Please choose your check-out date.';
+      else if (val('arrival') && val('departure') <= val('arrival')) e.departure = 'Check-out must be after check-in.';
+    }
+    if (val('visa_letter')) {
+      if (val('nationality').trim().length < 2) e.nationality = 'This field is required.';
+      if (!val('birth_date')) e.birth_date = 'Please enter your date of birth.';
+    }
     if (val('poster') && val('poster_title').trim().length < 3) e.poster_title = 'Please give a (provisional) poster title.';
     if (val('diet').trim() && !val('consent_health')) e.consent_health = 'Please tick this box, or leave the field above empty.';
     if (!val('consent_privacy')) e.consent_privacy = 'Required to register.';
